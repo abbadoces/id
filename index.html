@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ABBA Doces">
+  <meta name="description" content="Diário financeiro diário da ABBA Doces.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <title>ABBA DOCES — Diário financeiro</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <div><strong>ABBA DOCES</strong><span>DIÁRIO FINANCEIRO</span></div>
+      </div>
+      <button class="icon-button" id="backupBtn" aria-label="Backup" title="Backup">↥</button>
+    </header>
+
+    <main>
+      <section class="page active" id="page-home">
+        <div class="page-heading">
+          <div><p class="eyebrow">ACOMPANHAMENTO</p><h1>Resumo diário</h1><p class="muted" id="todayLabel"></p><span class="date-mode" id="dateMode">DIA ATUAL</span></div>
+          <div class="heading-actions"><span class="live-dot" id="liveDot" title="Dia atual"></span><button class="text-button" id="returnTodayBtn" type="button" hidden>Voltar para hoje</button></div>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric-card primary"><span>Faturamento</span><strong id="revenueCard">R$ 0,00</strong><small>Valor recebido no dia</small></article>
+          <article class="metric-card"><span>Lucro</span><strong id="profitCard">R$ 0,00</strong><small>Faturamento menos custos</small></article>
+          <article class="metric-card"><span>Unidades vendidas</span><strong id="quantityCard">0</strong><small>Quantidade no dia</small></article>
+          <article class="metric-card"><span>Venda por unidade</span><strong id="unitPriceCard">R$ 0,00</strong><small>Faturamento ÷ unidades</small></article>
+        </div>
+
+        <section class="panel">
+          <div class="section-title"><div><p class="eyebrow">PREENCHIMENTO DO DIA</p><h2>Informações diárias</h2></div><span class="autosave" id="saveStatus">Salvo automaticamente</span></div>
+          <p class="helper">Atualize os números ao longo do dia. Tudo é salvo automaticamente neste aparelho.</p>
+          <div class="field-grid">
+            <label>Quantidade vendida
+              <input id="quantity" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 15">
+            </label>
+            <label>Faturamento total
+              <div class="money-input"><span>R$</span><input id="revenue" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></div>
+            </label>
+            <label>Custo total
+              <div class="money-input"><span>R$</span><input id="cost" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></div>
+            </label>
+          </div>
+          <label class="full-field">Observações do dia
+            <textarea id="notes" rows="3" placeholder="Ex.: encomendas, compras, acontecimentos..."></textarea>
+          </label>
+        </section>
+
+        <section class="panel">
+          <div class="section-title"><div><p class="eyebrow">RESULTADO</p><h2>Detalhamento</h2></div></div>
+          <div class="detail-row"><span>Custo por unidade</span><strong id="unitCost">R$ 0,00</strong></div>
+          <div class="detail-row"><span>Lucro por unidade</span><strong id="unitProfit">R$ 0,00</strong></div>
+          <div class="detail-row"><span>Lucro total</span><strong id="profitDetail">R$ 0,00</strong></div>
+          <div class="detail-row"><span>Margem de lucro</span><strong id="margin">0%</strong></div>
+        </section>
+        <p class="footnote">À meia-noite, este registro fica associado à data de hoje e um novo dia começa vazio. Se o aplicativo estiver fechado, a troca acontece assim que você abri-lo novamente.</p>
+      </section>
+
+      <section class="page" id="page-calendar">
+        <div class="page-heading"><div><p class="eyebrow">HISTÓRICO</p><h1>Calendário</h1><p class="muted">Consulte e edite qualquer dia.</p></div></div>
+        <section class="panel">
+          <div class="calendar-head"><button class="icon-button" id="prevMonth" aria-label="Mês anterior">‹</button><h2 id="monthTitle"></h2><button class="icon-button" id="nextMonth" aria-label="Próximo mês">›</button></div>
+          <div class="calendar-grid weekdays"><span>DOM</span><span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span></div>
+          <div class="calendar-grid" id="calendarDays"></div>
+          <div class="legend"><i></i> Dia com registro</div>
+        </section>
+        <section class="panel" id="selectedDayPanel">
+          <div class="section-title"><div><p class="eyebrow">DIA SELECIONADO</p><h2 id="selectedDateTitle">Selecione uma data</h2></div></div>
+          <div id="selectedDayContent" class="empty-state">Toque em um dia do calendário para ver o resumo.</div>
+        </section>
+      </section>
+
+      <section class="page" id="page-reports">
+        <div class="page-heading"><div><p class="eyebrow">DESEMPENHO</p><h1>Relatórios</h1><p class="muted">Acompanhe seus resultados por mês.</p></div></div>
+        <section class="panel">
+          <label class="month-picker">Mês de referência<input id="reportMonth" type="month"></label>
+          <div class="metric-grid report-grid">
+            <article class="metric-card primary"><span>Faturamento</span><strong id="monthRevenue">R$ 0,00</strong></article>
+            <article class="metric-card"><span>Lucro</span><strong id="monthProfit">R$ 0,00</strong></article>
+            <article class="metric-card"><span>Custos</span><strong id="monthCost">R$ 0,00</strong></article>
+            <article class="metric-card"><span>Unidades</span><strong id="monthQuantity">0</strong></article>
+          </div>
+          <div class="detail-row"><span>Dias com registro</span><strong id="monthDays">0</strong></div>
+          <div class="detail-row"><span>Venda média por unidade</span><strong id="monthUnitPrice">R$ 0,00</strong></div>
+          <div class="detail-row"><span>Lucro médio por dia registrado</span><strong id="monthAverage">R$ 0,00</strong></div>
+        </section>
+        <section class="panel">
+          <div class="section-title"><div><p class="eyebrow">EVOLUÇÃO</p><h2>Faturamento diário</h2></div></div>
+          <div id="monthBars" class="bars-empty">Seus registros aparecerão aqui.</div>
+        </section>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div><p class="eyebrow">PREFERÊNCIAS</p><h1>Configurações</h1><p class="muted">Seus dados ficam neste navegador.</p></div></div>
+        <section class="panel">
+          <h2>Backup dos dados</h2><p class="helper">Exporte uma cópia para guardar ou importe um arquivo anterior para recuperar seus registros.</p>
+          <div class="button-stack"><button class="action-button" id="exportBtn">Exportar backup (.json)</button><label class="action-button secondary file-button">Importar backup<input id="importFile" type="file" accept="application/json,.json" hidden></label></div>
+        </section>
+        <section class="panel">
+          <h2>Instalar no iPhone</h2>
+          <p class="helper">No Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”. O aplicativo poderá abrir como um app.</p>
+        </section>
+        <section class="panel">
+          <h2>Sobre o armazenamento</h2>
+          <p class="helper">Este aplicativo não usa conta nem servidor. Os registros ficam salvos no armazenamento local do navegador. Limpar os dados do Safari pode apagá-los; faça backups regularmente.</p>
+        </section>
+        <p class="version">ABBA DOCES · DIÁRIO FINANCEIRO · 2.0</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <button class="nav-item active" data-page="home"><span>⌂</span><small>Início</small></button>
+      <button class="nav-item" data-page="calendar"><span>▦</span><small>Calendário</small></button>
+      <button class="nav-item" data-page="reports"><span>▥</span><small>Relatórios</small></button>
+      <button class="nav-item" data-page="settings"><span>⚙</span><small>Ajustes</small></button>
+    </nav>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
